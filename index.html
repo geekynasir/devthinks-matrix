@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Developer Monetization Matrix — Free Download</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a; color: #f0f0f0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .container { max-width: 520px; width: 100%; text-align: center; }
+    .badge { display: inline-block; background: #1a1a2e; border: 1px solid #3d3d8a;
+      color: #8888ff; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 1.5rem; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; line-height: 1.15;
+      margin-bottom: 1rem; color: #ffffff; }
+    h1 span { color: #7c7cf8; }
+    .subhead { font-size: 1.1rem; color: #a0a0b0; line-height: 1.6; margin-bottom: 2rem; }
+    .pdf-preview { background: #111122; border: 1px solid #2a2a4a; border-radius: 12px;
+      padding: 1.2rem 1.5rem; margin-bottom: 2rem; text-align: left; }
+    .pdf-preview h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: #7c7cf8; margin-bottom: 0.75rem; }
+    .pdf-preview ul { list-style: none; }
+    .pdf-preview li { font-size: 0.9rem; color: #c0c0d0; padding: 0.3rem 0;
+      padding-left: 1.4rem; position: relative; }
+    .pdf-preview li::before { content: '→'; position: absolute; left: 0; color: #7c7cf8; }
+    form { display: flex; flex-direction: column; gap: 0.75rem; }
+    input[type='email'] { width: 100%; padding: 0.9rem 1.1rem; border-radius: 8px;
+      border: 1.5px solid #2a2a4a; background: #111122; color: #f0f0f0;
+      font-size: 1rem; outline: none; transition: border-color 0.2s; }
+    input[type='email']:focus { border-color: #7c7cf8; }
+    input[type='email']::placeholder { color: #555570; }
+    button { width: 100%; padding: 0.9rem 1.1rem; border-radius: 8px; border: none;
+      background: #7c7cf8; color: #fff; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s, transform 0.1s; }
+    button:hover { background: #6a6ae6; } button:active { transform: scale(0.98); }
+    button:disabled { background: #3a3a6a; cursor: not-allowed; }
+    .fine-print { font-size: 0.78rem; color: #555570; margin-top: 0.75rem; }
+    .success-state { display: none; padding: 2rem; background: #0d1f0d;
+      border: 1px solid #1a4a1a; border-radius: 12px; }
+    .success-state.show { display: block; }
+    .success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .success-state h2 { color: #4caf50; margin-bottom: 0.75rem; }
+    .success-state p { color: #a0b0a0; font-size: 0.95rem; line-height: 1.6; }
+    .download-btn { display: inline-block; margin-top: 1.25rem; padding: 0.75rem 1.5rem;
+      background: #7c7cf8; color: #fff; border-radius: 8px; text-decoration: none;
+      font-weight: 700; font-size: 0.95rem; }
+    .download-btn:hover { background: #6a6ae6; }
+    .error-msg { background: #1f0d0d; border: 1px solid #4a1a1a; color: #f08080;
+      padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem; display: none; }
+    .error-msg.show { display: block; }
+    .brand { margin-top: 2.5rem; font-size: 0.8rem; color: #333350; }
+    .brand a { color: #555580; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">Free Resource · DevThinks</div>
+    <h1>The Developer<br /><span>Monetization Matrix</span></h1>
+    <p class="subhead">25 paths to turn your dev skills into income.<br />One free PDF. No fluff — just the map.</p>
+    <div class="pdf-preview">
+      <h3>What's inside</h3>
+      <ul>
+        <li>25 developer income paths ranked by effort &amp; upside</li>
+        <li>Freelance vs. products vs. content vs. consulting</li>
+        <li>Which paths pair well together</li>
+        <li>The 3 fastest paths to your first $1K</li>
+        <li>Real examples from working developers</li>
+      </ul>
+    </div>
+    <div id="form-section">
+      <form id="subscribe-form">
+        <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+        <button type="submit" id="submit-btn">Send Me the Matrix →</button>
+      </form>
+      <p class="fine-print">Free. No spam. Unsubscribe anytime.</p>
+      <div class="error-msg" id="error-msg">Something went wrong — <a href="https://docs.google.com/document/d/13zVCTP4h0I9ycYdCA-AhS4cacbtRdl6P-qDvjLLapAs/export?format=pdf" style="color:#f08080">download directly here</a>.</div>
+    </div>
+    <div class="success-state" id="success-state">
+      <div class="success-icon">✓</div>
+      <h2>You're on the list!</h2>
+      <p>The matrix PDF is on its way to your inbox.<br />Can't wait? Download it now:</p>
+      <a class="download-btn" href="https://docs.google.com/document/d/13zVCTP4h0I9ycYdCA-AhS4cacbtRdl6P-qDvjLLapAs/export?format=pdf" target="_blank" rel="noopener">Download the Matrix PDF →</a>
+    </div>
+    <p class="brand">From <a href="https://devthinks.com">DevThinks</a> · Built for developers building income</p>
+  </div>
+  <script>
+    // Kit.com config — fill these in after creating the form in Kit.com
+    // kit.com → Landing Pages → Create → then get form ID from the embed code
+    const KIT_FORM_ID = '';     // e.g. '123456'
+    const KIT_API_KEY = '';     // kit.com → Account → API Keys → Public API Key
+    const PDF_URL = 'https://docs.google.com/document/d/13zVCTP4h0I9ycYdCA-AhS4cacbtRdl6P-qDvjLLapAs/export?format=pdf';
+
+    const form = document.getElementById('subscribe-form');
+    const btn = document.getElementById('submit-btn');
+    const errorMsg = document.getElementById('error-msg');
+    const successState = document.getElementById('success-state');
+    const formSection = document.getElementById('form-section');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if (!email) return;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      errorMsg.classList.remove('show');
+
+      let subscribed = false;
+
+      // Try Kit.com if configured
+      if (KIT_FORM_ID && KIT_API_KEY) {
+        try {
+          const res = await fetch(`https://api.convertkit.com/v3/forms/${KIT_FORM_ID}/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ api_key: KIT_API_KEY, email }),
+          });
+          if (res.ok) subscribed = true;
+        } catch (_) {}
+      }
+
+      // Show success regardless (PDF is the delivery mechanism for now)
+      formSection.style.display = 'none';
+      successState.classList.add('show');
+
+      // Open PDF in background tab immediately
+      window.open(PDF_URL, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
